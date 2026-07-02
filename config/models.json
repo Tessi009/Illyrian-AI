@@ -1,0 +1,40 @@
+{
+  "models": [
+    {
+      "id": "illyra-1.0",
+      "name": "Illyra 1.0",
+      "version": "1.0.0",
+      "status": "active",
+      "description": "Core intelligence engine. Precise, structured, and efficient.",
+      "capabilities": ["chat", "reasoning"],
+      "engine": "illyra_engine"
+    },
+    {
+      "id": "illyra-1.1",
+      "name": "Illyra 1.1",
+      "version": "1.1.0",
+      "status": "future",
+      "description": "Enhanced reasoning and extended context.",
+      "capabilities": ["chat", "reasoning", "extended-memory"],
+      "engine": "not_implemented"
+    },
+    {
+      "id": "illyra-code",
+      "name": "Illyra Code",
+      "version": "1.0.0",
+      "status": "future",
+      "description": "Specialized for code generation and analysis.",
+      "capabilities": ["chat", "code", "debug"],
+      "engine": "not_implemented"
+    },
+    {
+      "id": "illyra-vision",
+      "name": "Illyra Vision",
+      "version": "1.0.0",
+      "status": "future",
+      "description": "Multimodal vision and image understanding.",
+      "capabilities": ["chat", "vision"],
+      "engine": "not_implemented"
+    }
+  ]
+}

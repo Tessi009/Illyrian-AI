@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Illyrian AI — Illyra 1.0</title>
+  <link rel="icon" href="logo1.png" type="image/png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-gray-950 text-gray-100">
+  <div id="app" class="flex flex-col h-screen max-w-4xl mx-auto">
+    <header class="flex items-center justify-between px-6 py-4 border-b border-gray-800">
+      <div class="flex items-center gap-3">
+        <img src="logo.png" alt="Illyra 1.0" class="w-8 h-8 rounded-lg">
+        <div>
+          <h1 class="text-sm font-semibold">Illyrian AI</h1>
+          <p class="text-xs text-gray-500">Illyra 1.0 — active</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-green-500"></span>
+        <span class="text-xs text-gray-500">online</span>
+      </div>
+    </header>
+
+    <main id="chat-container" class="flex-1 overflow-y-auto px-6 py-4 space-y-4"></main>
+
+    <footer class="border-t border-gray-800 px-6 py-4">
+      <div class="flex items-center gap-3">
+        <textarea id="message-input"
+          class="flex-1 bg-gray-900 border border-gray-700 rounded-lg px-4 py-3 text-sm resize-none outline-none focus:border-purple-500 transition-colors"
+          rows="1" placeholder="Message Illyra 1.0..."
+          maxlength="2000"></textarea>
+        <button id="send-btn"
+          class="px-5 py-3 bg-purple-600 hover:bg-purple-500 disabled:bg-gray-700 disabled:text-gray-500 rounded-lg text-sm font-medium transition-colors">
+          Send
+        </button>
+      </div>
+      <p class="text-[10px] text-gray-600 mt-2 text-center">Illyrian AI — Powered by Illyra 1.0</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

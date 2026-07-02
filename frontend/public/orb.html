@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Illyrian AI Orb</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: transparent;
+      overflow: hidden;
+      width: 120px;
+      height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-app-region: drag;
+      user-select: none;
+    }
+
+    .orb-container {
+      position: relative;
+      width: 80px;
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .orb {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #a78bfa, #7c3aed, #5b21b6);
+      box-shadow:
+        0 0 30px rgba(139, 92, 246, 0.4),
+        0 0 60px rgba(139, 92, 246, 0.2),
+        inset 0 -4px 8px rgba(0, 0, 0, 0.3),
+        inset 0 4px 8px rgba(255, 255, 255, 0.15);
+      position: relative;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      -webkit-app-region: no-drag;
+    }
+
+    .orb::before {
+      content: '';
+      position: absolute;
+      top: 8px;
+      left: 12px;
+      width: 18px;
+      height: 10px;
+      background: radial-gradient(ellipse, rgba(255, 255, 255, 0.6), transparent);
+      border-radius: 50%;
+      transform: rotate(-20deg);
+    }
+
+    .orb-listening .orb {
+      box-shadow:
+        0 0 40px rgba(139, 92, 246, 0.6),
+        0 0 80px rgba(139, 92, 246, 0.3),
+        inset 0 -4px 8px rgba(0, 0, 0, 0.3),
+        inset 0 4px 8px rgba(255, 255, 255, 0.15);
+      animation: pulseListening 1.5s ease-in-out infinite;
+    }
+
+    .orb-thinking .orb {
+      animation: thinkPulse 0.8s ease-in-out infinite;
+    }
+
+    .orb-speaking .orb {
+      animation: speakPulse 0.4s ease-in-out infinite;
+    }
+
+    .ring {
+      position: absolute;
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(139, 92, 246, 0.15);
+      animation: ringExpand 2s ease-out infinite;
+    }
+
+    .ring:nth-child(2) {
+      animation-delay: 0.7s;
+    }
+
+    .ring:nth-child(3) {
+      animation-delay: 1.4s;
+    }
+
+    @keyframes pulseListening {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+
+    @keyframes thinkPulse {
+      0%, 100% { box-shadow: 0 0 30px rgba(139, 92, 246, 0.4), 0 0 60px rgba(139, 92, 246, 0.2); }
+      50% { box-shadow: 0 0 50px rgba(139, 92, 246, 0.6), 0 0 100px rgba(139, 92, 246, 0.3); }
+    }
+
+    @keyframes speakPulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(0.92); opacity: 0.8; }
+    }
+
+    @keyframes ringExpand {
+      0% { transform: scale(0.8); opacity: 0.8; }
+      100% { transform: scale(1.5); opacity: 0; }
+    }
+
+    .status-dot {
+      position: absolute;
+      bottom: 2px;
+      right: 2px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #22c55e;
+      border: 2px solid #0a0a0f;
+      transition: background 0.3s ease;
+      -webkit-app-region: no-drag;
+    }
+
+    .status-dot.listening {
+      background: #f59e0b;
+      animation: dotPulse 1s ease-in-out infinite;
+    }
+
+    .status-dot.thinking {
+      background: #8b5cf6;
+      animation: dotPulse 0.5s ease-in-out infinite;
+    }
+
+    @keyframes dotPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+  </style>
+</head>
+<body>
+  <div class="orb-container" id="orbContainer">
+    <div class="ring"></div>
+    <div class="ring"></div>
+    <div class="ring"></div>
+    <div class="orb" id="orb"></div>
+    <div class="status-dot" id="statusDot"></div>
+  </div>
+
+  <script>
+    const orb = document.getElementById('orb');
+    const container = document.getElementById('orbContainer');
+    const statusDot = document.getElementById('statusDot');
+
+    let currentState = 'idle';
+    let wakeWordListening = false;
+
+    orb.addEventListener('click', () => {
+      if (window.electronAPI) {
+        window.electronAPI.toggleOrb(false);
+      }
+    });
+
+    container.addEventListener('dblclick', () => {
+      if (window.electronAPI) {
+        window.electronAPI.toggleOrb(false);
+      }
+    });
+
+    function setState(state) {
+      currentState = state;
+      container.className = 'orb-container';
+      statusDot.className = 'status-dot';
+
+      if (state === 'listening') {
+        container.classList.add('orb-listening');
+        statusDot.classList.add('listening');
+      } else if (state === 'thinking') {
+        container.classList.add('orb-thinking');
+        statusDot.classList.add('thinking');
+      } else if (state === 'speaking') {
+        container.classList.add('orb-speaking');
+      }
+    }
+
+    let currentTranscript = '';
+
+    if (window.electronAPI) {
+      const cleanupResult = window.electronAPI.voiceOnResult((text) => {
+        currentTranscript = text;
+        setState('listening');
+      });
+
+      window.electronAPI.voiceOnError((error) => {
+        setState('idle');
+      });
+    }
+
+    window.addEventListener('message', (event) => {
+      if (event.data.type === 'orb-state') {
+        setState(event.data.state);
+      }
+    });
+  </script>
+</body>
+</html>
